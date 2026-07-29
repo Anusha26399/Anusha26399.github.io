@@ -101,6 +101,7 @@
     .cta-buttons {
       display: flex;
       gap: 1rem;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -282,10 +283,6 @@
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.1);
       transition: all 0.3s;
-      cursor: pointer;
-      text-decoration: none;
-      display: block;
-      color: inherit;
     }
 
     .project-card:hover {
@@ -401,9 +398,79 @@
       margin-bottom: 1rem;
     }
 
-    .experience-item p {
+    .experience-item p, .experience-item ul {
       color: #b0bec5;
       line-height: 1.6;
+    }
+
+    .experience-item ul {
+      list-style: none;
+      margin-top: 0.5rem;
+    }
+
+    .experience-item ul li {
+      padding: 0.35rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .experience-item ul li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: #4dd0e1;
+    }
+
+    .edu-cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      padding: 2rem;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .info-card h3 {
+      color: #4dd0e1;
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    .info-card .sub {
+      color: #fff;
+      margin-bottom: 0.3rem;
+      font-weight: 500;
+    }
+
+    .info-card .date {
+      color: #78909c;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .info-card p, .info-card ul {
+      color: #b0bec5;
+      line-height: 1.6;
+      list-style: none;
+    }
+
+    .info-card ul li {
+      padding: 0.35rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .info-card ul li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: #4dd0e1;
     }
 
     .contact-section {
@@ -485,6 +552,7 @@
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
@@ -496,7 +564,7 @@
       <div class="hero-text">
         <h1>Anusha Parida</h1>
         <h2>Business & Data Analyst</h2>
-        <p>Transforming data into actionable insights. Experienced in business analysis, reporting, AI/GenAI applications, and data visualization with SQL, Python, Tableau, and BI tools.</p>
+        <p>Bridging data, operations, and stakeholder needs across corporate and development sectors. Experienced in requirements gathering (BRD/SRS/FRD), KPI dashboard design, MEL-driven impact measurement, and donor-grade reporting — turning complex datasets into decisions using Power BI, Python, SQL, and Looker.</p>
         <div class="cta-buttons">
           <a href="#contact" class="btn btn-primary">Get in Touch</a>
           <a href="#projects" class="btn btn-secondary">View Projects</a>
@@ -509,7 +577,7 @@
           </div>
           <h3 style="color: #fff; text-align: center; margin-bottom: 0.5rem;">Anusha Parida</h3>
           <p style="color: #b0bec5; text-align: center; margin-bottom: 1rem;">Business Analyst | Data Analyst</p>
-          <p style="color: #78909c; text-align: center; font-size: 0.9rem;">Bhubaneswar, Odisha, India</p>
+          <p style="color: #78909c; text-align: center; font-size: 0.9rem;">Mumbai, Maharashtra, India</p>
           <div class="social-links">
             <a href="mailto:work.anushaparida26@gmail.com" title="Email">✉</a>
             <a href="https://github.com/Anusha26399" target="_blank" title="GitHub">⚡</a>
@@ -525,49 +593,48 @@
     <h2 class="section-title">About Me</h2>
     <div style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); padding: 2rem; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.1);">
       <p style="color: #b0bec5; font-size: 1.1rem; line-height: 1.8; text-align: center; max-width: 900px; margin: 0 auto;">
-        Analyst with strong process orientation and agility for quick learning. Experienced in business analysis & reporting, personalized report creation, and sales communication support. Curious about AI/GenAI applications in business workflows, with hands-on exposure to ChatGPT, API integrations, and prompt engineering. Skilled in SQL, Python, Tableau, and BI tools to deliver clear, concise, and business-driven insights for stakeholders.
+        Results-driven Analyst with 1 year of experience bridging data, operations, and stakeholder needs across corporate and development sectors. Proven ability to gather and document requirements (BRD/SRS/FRD), design KPI dashboards, conduct MEL-driven impact measurement, and produce donor-grade reporting (MPR/MAI). Skilled in translating complex datasets into actionable insights using Power BI, Python, SQL, and Looker — with a strong track record of improving reporting efficiency and decision-making quality.
       </p>
     </div>
   </section>
 
   <!-- Skills Section -->
   <section id="skills" class="section">
-    <h2 class="section-title">Technical Skills</h2>
+    <h2 class="section-title">Skills</h2>
     <div class="skills-grid">
       <div class="skill-card">
-        <h3>📊 Business Analysis & BI</h3>
+        <h3>📋 Business Analysis</h3>
         <ul>
-          <li>Business Analysis</li>
-          <li>Reporting & KPI Tracking</li>
-          <li>Requirement Gathering</li>
-          <li>Stakeholder Engagement</li>
+          <li>Requirements Gathering</li>
+          <li>BRD / SRS / FRD Documentation</li>
+          <li>Stakeholder Management</li>
+          <li>Process Improvement</li>
+          <li>KPI Tracking & Gap Analysis</li>
+          <li>UAT, Wireframing & User Stories</li>
+          <li>Cross-functional Coordination</li>
         </ul>
       </div>
       <div class="skill-card">
-        <h3>🤖 AI/GenAI & Automation</h3>
+        <h3>📊 Data & Reporting</h3>
         <ul>
-          <li>Prompt Engineering</li>
-          <li>ChatGPT, Claude, Gemini</li>
-          <li>API Integration</li>
-          <li>AI Workflow Optimization</li>
-        </ul>
-      </div>
-      <div class="skill-card">
-        <h3>📈 Data Visualization</h3>
-        <ul>
-          <li>Tableau & Power BI</li>
-          <li>Metabase</li>
-          <li>Advanced Excel</li>
+          <li>MEL Framework Design</li>
+          <li>Data Collection, Cleaning & Validation</li>
+          <li>Corporate Measurement (MAI/MPR)</li>
+          <li>MRV Reporting</li>
           <li>Dashboard Design</li>
+          <li>Impact Analysis</li>
+          <li>Data-Driven Decision Making</li>
         </ul>
       </div>
       <div class="skill-card">
-        <h3>💻 Programming & Analysis</h3>
+        <h3>🛠️ Tools</h3>
         <ul>
+          <li>Power BI, Tableau, Looker, Metabase</li>
           <li>SQL & Python</li>
-          <li>Pandas & NumPy</li>
-          <li>Data Cleaning</li>
-          <li>Trend Analysis</li>
+          <li>Advanced Excel, AppScript, AppSheet</li>
+          <li>JIRA, Confluence, Figma</li>
+          <li>Cool Farm Platform</li>
+          <li>AI Tools (ChatGPT, Claude, Gemini)</li>
         </ul>
       </div>
     </div>
@@ -578,39 +645,38 @@
     <h2 class="section-title">Featured Projects</h2>
     <div class="projects-grid">
       <div class="project-card">
-        <div class="project-image">📊</div>
+        <div class="project-image">🌍</div>
         <div class="project-content">
-          <h3>Groq AI-Powered Dashboard</h3>
-          <p>Interactive multi-tab analytics dashboard integrating Groq AI for natural language querying across 290K+ records, improving query efficiency by 35%.</p>
+          <h3>Tourism Carbon Tracking Dashboard</h3>
+          <p>Captured stakeholder requirements and authored FRD/SRS/BRD and user stories; developed Power BI dashboards with KPIs for sustainable tourism and carbon reduction reporting.</p>
           <div class="project-tags">
-            <span class="tag">Streamlit</span>
-            <span class="tag">Groq API</span>
-            <span class="tag">AI Assistant</span>
-            <span class="tag">Plotly</span>
+            <span class="tag">Power BI</span>
+            <span class="tag">FRD/SRS/BRD</span>
+            <span class="tag">Sustainability</span>
           </div>
-          <a href="https://github.com/Anusha26399/Groq_AI_Powered_MCA_Insights_Dashboard">View on GitHub →</a>
+          <a href="https://github.com/Anusha26399/Carbon_tracking_tourist_dashboard" target="_blank" class="project-link">View on GitHub →</a>
         </div>
       </div>
 
       <div class="project-card">
-        <div class="project-image">🗣️</div>
+        <div class="project-image">📊</div>
         <div class="project-content">
-          <h3>Travel Voice Assistant</h3>
-          <p>Designed AI-powered travel assistant with multi-turn conversation handling, integrating 5+ APIs for personalized recommendations.</p>
+          <h3>Groq AI-Powered Analytics Dashboard</h3>
+          <p>Built a multi-tab Streamlit dashboard using Groq AI for natural language querying and real-time business insights across 290K+ MCA records; implemented Python ETL pipelines.</p>
           <div class="project-tags">
-            <span class="tag">Retell AI</span>
-            <span class="tag">API Integration</span>
-            <span class="tag">Prompt Engineering</span>
+            <span class="tag">Streamlit</span>
+            <span class="tag">Groq API</span>
+            <span class="tag">Python ETL</span>
           </div>
-          <a href="https://github.com/Anusha26399" target="_blank" class="project-link">View on GitHub →</a>
+          <a href="https://github.com/Anusha26399/Groq_AI_Powered_MCA_Insights_Dashboard" target="_blank" class="project-link">View on GitHub →</a>
         </div>
       </div>
 
       <div class="project-card">
         <div class="project-image">🛒</div>
         <div class="project-content">
-          <h3>E-Commerce Website Planning</h3>
-          <p>Documented functional requirements, created wireframes, and recommended AI-powered features to enhance customer experience.</p>
+          <h3>E-Commerce Website (Case Study)</h3>
+          <p>Documented functional requirements, created wireframes, and recommended an AI-powered, scalable tech stack aligned to business metrics and reporting dashboards.</p>
           <div class="project-tags">
             <span class="tag">Business Analysis</span>
             <span class="tag">Wireframing</span>
@@ -621,10 +687,24 @@
       </div>
 
       <div class="project-card">
+        <div class="project-image">🗣️</div>
+        <div class="project-content">
+          <h3>Travel Voice Assistant</h3>
+          <p>Designed an AI-powered travel assistant with multi-turn conversation handling, integrating 5+ APIs for personalized recommendations.</p>
+          <div class="project-tags">
+            <span class="tag">Retell AI</span>
+            <span class="tag">API Integration</span>
+            <span class="tag">Prompt Engineering</span>
+          </div>
+          <a href="https://github.com/Anusha26399" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+      </div>
+
+      <div class="project-card">
         <div class="project-image">🏨</div>
         <div class="project-content">
           <h3>Hotel Insights Dashboard</h3>
-          <p>Market analysis on hotel pricing using web-scraped data, built interactive Tableau dashboards for strategic business decisions.</p>
+          <p>Market analysis on hotel pricing using web-scraped data; built interactive Tableau dashboards for strategic business decisions.</p>
           <div class="project-tags">
             <span class="tag">Tableau</span>
             <span class="tag">Web Scraping</span>
@@ -638,27 +718,13 @@
         <div class="project-image">🌱</div>
         <div class="project-content">
           <h3>Vegan Consumer Insights</h3>
-          <p>Analyzed consumer trends and regional preferences, developed Metabase dashboards for visualizing adoption patterns and growth.</p>
+          <p>Analyzed consumer trends and regional preferences; developed Metabase dashboards for visualizing adoption patterns and growth.</p>
           <div class="project-tags">
             <span class="tag">Metabase</span>
             <span class="tag">Consumer Insights</span>
             <span class="tag">Trend Analysis</span>
           </div>
           <a href="https://github.com/Anusha26399/Ecofriendly-eating--The-Vegan-Way" target="_blank" class="project-link">View on GitHub →</a>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-image">🌍</div>
-        <div class="project-content">
-          <h3>Carbon Tracking Dashboard</h3>
-          <p>Sustainability analytics dashboard with FRD/SRS documentation, providing actionable insights for eco-tourism planning.</p>
-          <div class="project-tags">
-            <span class="tag">Sustainability</span>
-            <span class="tag">Dashboard</span>
-            <span class="tag">Documentation</span>
-          </div>
-          <a href="https://github.com/Anusha26399/Carbon_tracking_tourist_dashboard" target="_blank" class="project-link">View on GitHub →</a>
         </div>
       </div>
     </div>
@@ -669,17 +735,50 @@
     <h2 class="section-title">Professional Experience</h2>
     <div class="experience-timeline">
       <div class="experience-item">
-        <h3>Associate Software Engineer</h3>
-        <div class="company">Nascent Info-Technologies Pvt. Ltd., Ahmedabad</div>
-        <div class="date">Jan 2025 – Aug 2025</div>
-        <p>Developed dashboards and structured reports to support data-driven business decisions, improving decision-making speed by 30%. Streamlined data workflows for spatial and tabular datasets, enhancing reporting efficiency and accuracy.</p>
+        <h3>Associate</h3>
+        <div class="company">TechnoServe India, Mumbai</div>
+        <div class="date">Nov 2025 – Present</div>
+        <ul>
+          <li>PepsiCo – Regenerative Agriculture (UP & MP): Managed end-to-end program operations, coordinating field teams and aligning cross-functional stakeholders, ensuring 100% on-time compliance for donor reporting via MPRs, MAI reports, and technical program documents including MOM documentation.</li>
+          <li>Led MEL (Monitoring, Evaluation & Learning) activities: designed MEL frameworks and drove end-to-end data collection, cleaning, validation, and QA for impact measurement and corporate donor submissions.</li>
+          <li>Gathered requirements and designed a custom AppSheet survey tool for structured field-level data capture; built Looker dashboards for real-time KPI and performance tracking across multi-location agricultural sites.</li>
+          <li>Conducted carbon emission analysis via the Cool Farm Platform supporting ESG, MRV, and regenerative agriculture reporting for donor and corporate stakeholders.</li>
+          <li>SGL – Sustainable Guar Project (Rajasthan): Managed operations for a women's digital literacy initiative; designed and deployed an endline survey with structured data analysis and impact reporting.</li>
+        </ul>
       </div>
 
       <div class="experience-item">
-        <h3>GIS Data Analyst Intern</h3>
-        <div class="company">GIS Vision India (Remote)</div>
-        <div class="date">May 2024 – Jun 2024</div>
-        <p>Delivered geospatial and business reports for stakeholders, improving clarity and resource allocation efficiency by 15%. Monitored project data and risks, supporting timely business decisions.</p>
+        <h3>Associate Software Engineer</h3>
+        <div class="company">Nascent InfoTechnologies, Ahmedabad</div>
+        <div class="date">Jan 2025 – Aug 2025</div>
+        <ul>
+          <li>Designed and developed interactive Power BI dashboards with KPIs, improving reporting efficiency and data-driven decision-making by 32%.</li>
+          <li>Led an end-to-end tourism mapping platform: conducted requirements gathering, authored BRD/SRS documentation, created wireframes, and managed cross-functional delivery integrating AI-enabled decision tools.</li>
+          <li>Performed SQL query optimization and data modelling for GIS and business datasets; automated recurring reports using Python, reducing manual effort by 40%.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education & Certifications Section -->
+  <section id="education" class="section">
+    <h2 class="section-title">Education & Certifications</h2>
+    <div class="edu-cert-grid">
+      <div class="info-card">
+        <h3>🎓 Education</h3>
+        <p class="sub">M.Sc. in Agriculture Analytics</p>
+        <p class="sub" style="color:#b0bec5; font-weight:400;">Dhirubhai Ambani University, Gandhinagar</p>
+        <div class="date">Aug 2023 – May 2025 · CGPA: 7.83/10</div>
+        <p>Relevant Coursework: Data Analytics, Business Intelligence, Statistical Modelling, SQL & Databases, Python, Data Visualisation, Predictive Analytics, KPI Analysis.</p>
+      </div>
+      <div class="info-card">
+        <h3>🏆 Certifications & Achievements</h3>
+        <ul>
+          <li>IIBA Business Analysis Certificate – Udemy (2025)</li>
+          <li>SQL Advanced – HackerRank (2025)</li>
+          <li>Advanced Excel, Power BI, Tableau – Pioneer Tech (2023)</li>
+          <li>Core Team Member – Bureau of Indian Standards Club (2023–2025); organised analytics workshops and competitions building business analysis, reporting, and stakeholder management skills.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -695,8 +794,12 @@
           <a href="mailto:work.anushaparida26@gmail.com">work.anushaparida26@gmail.com</a>
         </div>
         <div class="contact-item">
+          <strong>Phone:</strong><br>
+          807-982-3868
+        </div>
+        <div class="contact-item">
           <strong>Location:</strong><br>
-          Bhubaneswar, Odisha, India
+          Mumbai, Maharashtra, India
         </div>
       </div>
       <div class="cta-buttons" style="margin-top: 2rem; justify-content: center;">
@@ -708,7 +811,7 @@
 
   <!-- Footer -->
   <footer>
-    <p>&copy; 2025 Anusha Parida. All rights reserved.</p>
+    <p>&copy; 2026 Anusha Parida. All rights reserved.</p>
   </footer>
 </body>
 </html>
