@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F4F3EE;--card:#FBFAF6;--ink:#17211C;--mute:#55605A;--line:#D6D4C8;--accent:#2F5D46;--tick:#B5832A;
+:root{--bg:#F4F3EE;--card:#FBFAF6;--ink:#17211C;--mute:#55605A;--line:#D6D4C8;--accent:#2F5D46;--tick:#B5832A;--bad:#A5432E;--flag:#F3E1D9;
 --serif:'Source Serif 4',Georgia,'Times New Roman',serif;--sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#121A16;--card:#18221D;--ink:#ECEBE3;--mute:#A3ADA6;--line:#2B3631;--accent:#8DBB9C;--tick:#D9A441}}
+@media (prefers-color-scheme:dark){:root{--bg:#121A16;--card:#18221D;--ink:#ECEBE3;--mute:#A3ADA6;--line:#2B3631;--accent:#8DBB9C;--tick:#D9A441;--bad:#E58A72;--flag:#3A2620}}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -38,7 +38,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2}
 .row{display:grid;grid-template-columns:minmax(150px,1.2fr) 3fr minmax(110px,.9fr);gap:1rem;align-items:center;padding:.65rem 0;border-top:1px solid var(--line)}
 .row .name{font-weight:500}
 .track{position:relative;height:10px;background:var(--line);border-radius:2px}
-.fill{height:100%;background:var(--accent);border-radius:2px}
+.bar{height:100%;background:var(--accent);border-radius:2px}
 .track .base{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--tick)}
 .row .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .row .val span{color:var(--mute);font-weight:400}
@@ -81,112 +81,224 @@ footer h2{color:var(--ink);font-size:1.6rem;margin-bottom:.75rem}
  .row .track{grid-column:1 / -1;order:3}
  nav a{margin:0 1rem 0 0}
 }
+
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:50}
+.hero-top{display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center}
+.photo{width:190px;height:190px;border-radius:50%;border:2px solid var(--line);padding:6px;background:var(--card);position:relative}
+.photo::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--tick);border-right-color:transparent;border-bottom-color:transparent}
+.photo .ph{width:100%;height:100%;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--line);font:600 2.6rem var(--serif);color:var(--accent)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.bar{width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.row.in .bar{width:var(--w)}
+.track .base{opacity:0;transition:opacity .6s ease .5s}
+.row.in .track .base{opacity:1}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+.btn{transition:transform .2s ease,opacity .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.stats div{transition:background .25s ease}
+.stats div:hover{background:var(--bg)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes spin{from{transform:rotate(-120deg);opacity:0}to{transform:rotate(0);opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+ .hero h1{animation:rise .8s ease both}
+ .hero p.lead{animation:rise .8s ease .15s both}
+ .hero .cta{animation:rise .8s ease .3s both}
+ .photo{animation:pop .8s ease .2s both}
+ .photo::after{animation:spin 1.6s cubic-bezier(.2,.7,.2,1) .4s both}
+}
+@media (prefers-reduced-motion:reduce){
+ .bar{transition:none;width:var(--w)}.track .base{opacity:1;transition:none}
+ .js .reveal{opacity:1;transform:none;transition:none}
+}
+@media (max-width:760px){.hero-top{grid-template-columns:1fr}.photo{order:-1;width:140px;height:140px}}
+.ba{display:grid;grid-template-columns:minmax(120px,.7fr) 1fr 1fr;gap:1.25rem;padding:.9rem 0;border-top:1px solid var(--line)}
+.ba.head{border-top:0;font-weight:600;color:var(--mute);font-size:.9rem;padding-bottom:.4rem}
+.ba .before{color:var(--mute)}
+.ba .after{border-left:3px solid var(--accent);padding-left:.9rem;font-weight:500}
+.ba .area{font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin-top:1.5rem}
+.two h3{font-size:1.2rem;margin-bottom:.6rem}
+.two li{margin-bottom:.5rem}
+.two ul{margin-left:1.2rem;color:var(--mute)}
+.two .rule{margin-top:.9rem;border-left:3px solid var(--tick);padding-left:1rem;font-size:.95rem}
+.made{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:.9rem 1rem;max-width:68ch;margin:1rem 0}
+@media (max-width:760px){.ba{grid-template-columns:1fr;gap:.4rem}.ba.head{display:none}}
+.fixes{margin:1rem 0;max-width:68ch}
+.fx{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;padding:.7rem 0;border-top:1px solid var(--line)}
+.fx.head{border-top:0;font-weight:600;font-size:.9rem;color:var(--mute);padding-bottom:.3rem}
+.fx .issue{color:var(--mute)}
+.fx .do{border-left:3px solid var(--accent);padding-left:.8rem}
+.chkwrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:4px;margin-top:1.5rem}
+.chk{width:100%;border-collapse:collapse;font-size:.92rem;min-width:640px}
+.chk th,.chk td{text-align:left;padding:.65rem .9rem;border-top:1px solid var(--line)}
+.chk th{border-top:0;color:var(--mute);font-weight:600;font-size:.88rem}
+.chk td{font-variant-numeric:tabular-nums}
+.chk tr.ok td:last-child{color:var(--accent);font-weight:500}
+.chk tr.blocked td:last-child{color:var(--bad);font-weight:500}
+.chk tr.blocked td{transition:background .6s ease}
+.chkwrap.in tr.blocked td{background:var(--flag)}
+.chkwrap.in tr:nth-child(3) td{transition-delay:.4s}.chkwrap.in tr:nth-child(4) td{transition-delay:.9s}.chkwrap.in tr:nth-child(5) td{transition-delay:1.4s}.chkwrap.in tr:nth-child(6) td{transition-delay:1.9s}
+.chknote{color:var(--mute);font-size:.9rem;margin-top:.8rem;max-width:68ch}
+@media (max-width:760px){.fx{grid-template-columns:1fr;gap:.4rem}.fx.head{display:none}}
+@media (prefers-reduced-motion:reduce){.chk tr.blocked td{background:var(--flag);transition:none}}
 </style>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 <header class="top"><div class="wrap">
  <strong>Anusha Parida</strong>
- <nav aria-label="Sections"><a href="#work">Selected work</a><a href="#toolkit">Toolkit</a><a href="#experience">Experience</a><a href="#more">Other projects</a><a href="#contact">Contact</a></nav>
+ <nav aria-label="Sections"><a href="#work">My contribution</a><a href="#data">Data checks</a><a href="#how">How I work</a><a href="#toolkit">Toolkit</a><a href="#experience">Experience</a><a href="#more">Other projects</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main>
 <div class="wrap hero">
- <h1>I turn field data into evidence that donors and corporates can act on.</h1>
- <p class="lead">MEL Associate at TechnoServe India, working on regenerative agriculture, digital and financial inclusion, and labour due diligence. I design the KPIs, build the data systems, run the analysis and write the report. Mumbai.</p>
- <div class="cta"><a class="btn fill" href="#contact">Work with me</a><a class="btn" href="#work">See the evidence</a></div>
+ <div class="hero-top">
+ <div>
+ <h1>I build the data systems that make programme evidence reliable and reporting on time.</h1>
+ <p class="lead">MEL Associate at TechnoServe India. Programme results belong to the field teams, partners and farmers. My part is the chain behind them: capture, validation, dashboards, analysis and donor reporting. Mumbai.</p>
+ <div class="cta"><a class="btn fill" href="#contact">Work with me</a><a class="btn" href="#work">See what I built</a></div>
+ </div>
+ <div class="photo"><div class="ph"><img src="profile.png" alt="Portrait of Anusha Parida" onerror="this.parentNode.textContent='AP'"></div></div>
+ </div>
 
- <div class="ledger" role="group" aria-label="Results from the Agilent baseline-endline study">
-  <h2>What changed for women farmers in Bikaner</h2>
-  <p class="cap">Agilent digital and financial literacy programme, baseline 2025 to endline 2026. Women in the matched panel, n = 120.</p>
-  <div class="row"><span class="name">Smartphone access</span><div class="track"><div class="fill" style="width:93.3%"></div><i class="base" style="left:63%"></i></div><span class="val">93.3% <span>from 63%</span></span></div>
-  <div class="row"><span class="name">Budgeting</span><div class="track"><div class="fill" style="width:72%"></div><i class="base" style="left:19%"></i></div><span class="val">72% <span>from 19%</span></span></div>
-  <div class="row"><span class="name">Financial planning</span><div class="track"><div class="fill" style="width:87%"></div><i class="base" style="left:32%"></i></div><span class="val">87% <span>from 32%</span></span></div>
-  <div class="row"><span class="name">Insurance</span><div class="track"><div class="fill" style="width:37%"></div><i class="base" style="left:10%"></i></div><span class="val">37% <span>from 10%</span></span></div>
-  <div class="row"><span class="name">Fraud and cyberbullying awareness</span><div class="track"><div class="fill" style="width:85.8%"></div><i class="base" style="left:63.3%"></i></div><span class="val">85.8% <span>from 63.3%</span></span></div>
-  <div class="legend"><span><i style="background:var(--accent)"></i>Endline</span><span><i style="background:var(--tick)"></i>Baseline</span></div>
-  <p class="caveat">I report the gaps too. Women’s phone ownership rose only from 31% to 42%, and most of the access gain comes from shared phones. Phone-based payment use is 15%.</p>
+ <div class="ledger" role="group" aria-label="Before and after my systems">
+  <h2>What changed in how the work gets done</h2>
+  <p class="cap">Systems I built or took over at TechnoServe India.</p>
+  <div class="ba head"><span>Area</span><span>Before</span><span>After</span></div>
+  <div class="ba reveal"><span class="area">Procurement tracking</span><span class="before">Data collected in Excel sheets.</span><span class="after">A Google Apps Script system feeds a live Looker Studio dashboard, so procurement figures are visible at a glance.</span></div>
+  <div class="ba reveal"><span class="area">Data quality</span><span class="before">The field team cleaned errors in the backend after entry.</span><span class="after">Validation rules block bad entries at the point of entry, so cleaning at the backend is no longer needed.</span></div>
+  <div class="ba reveal"><span class="area">Analysis and cleaning</span><span class="before">Mostly Google Sheets, where analysis needs long formulas.</span><span class="after">Python scripts for cleaning, analysis and monitoring, which cut the time each task takes.</span></div>
+  <div class="ba reveal"><span class="area">Monitoring</span><span class="before">Outliers and inconsistent values had to be found by scanning the sheets.</span><span class="after">Apps Script highlights outliers and failed checks and adds a note, so reviewers see what to look at and why.</span></div>
+  <div class="ba reveal"><span class="area">Building survey tools</span><span class="before">Adding each question to the form by hand.</span><span class="after">XML coding in CommCare builds the questions in bulk, so a tool takes less time to develop.</span></div>
+  <div class="stats" style="margin-top:1.25rem">
+   <div><b>100%</b><span>donor reports on time, TechnoServe (MPR, MAI, technical documents)</span></div>
+   <div><b>40%</b><span>less manual reporting effort through Python automation, Nascent</span></div>
+   <div><b>32%</b><span>gain in reporting efficiency from Power BI dashboards, Nascent</span></div>
+  </div>
  </div>
 </div>
 
 <section id="work"><div class="wrap">
- <h2>Selected work</h2>
- <p class="intro">Three programmes, each with the question, what I built, what the data showed and where the evidence stops.</p>
+ <h2>What my work contributed</h2>
+ <p class="intro">A programme’s results come from its implementation. My contribution is the evidence layer: the tools, checks and analysis that let those results be measured, trusted and reported.</p>
 
  <article class="case">
   <dl class="meta">
-   <dt>Client</dt><dd>PepsiCo, via TechnoServe</dd>
-   <dt>Programme</dt><dd>Regenerative agriculture, Uttar Pradesh and Madhya Pradesh</dd>
-   <dt>My role</dt><dd>MEL, MRV and analytics, from farmer onboarding to donor reporting</dd>
+   <dt>Programme</dt><dd>PepsiCo regenerative agriculture, Uttar Pradesh and Madhya Pradesh</dd>
+   <dt>My role</dt><dd>MEL and MRV, from farmer onboarding to donor reporting</dd>
    <dt>Since</dt><dd>Nov 2025</dd>
   </dl>
   <div>
-   <h3>Measurement, reporting and verification for a regenerative agriculture programme</h3>
-   <p>The programme needed credible yield and emissions evidence that a corporate donor could put in its sustainability reporting. I worked on that chain end to end.</p>
-   <div class="stats">
-    <div><b>16%</b><span>rise in average yields</span></div>
-    <div><b>100%</b><span>on-time donor reports</span></div>
-   </div>
+   <h3>The data chain behind a regenerative agriculture programme</h3>
    <ul>
-    <li>Registered farmers, defined the ESG-aligned KPIs and built the MRV data framework.</li>
-    <li>Designed a custom AppSheet survey tool for field data capture. Ran cleaning, validation and QA before every donor submission.</li>
-    <li>Ran farm-level carbon accounting on the Cool Farm Platform, and built yield prediction models that use satellite data.</li>
-    <li>Built Looker dashboards for live KPI tracking across sites.</li>
-    <li>Replaced Excel-based procurement tracking with a Google Apps Script system that blocks bad entries at source. It feeds a Looker Studio dashboard, so the team no longer cleans data in the backend.</li>
+    <li>Onboarded farmers and defined the ESG-aligned KPIs the programme is measured on.</li>
+    <li>Designed a custom AppSheet survey tool so field staff capture data in a fixed structure, and ran cleaning, validation and QA before each donor submission.</li>
+    <li>Ran farm-level carbon accounting on the Cool Farm Platform, and built yield prediction models from satellite data.</li>
+    <li>Built Looker dashboards for live KPI tracking, and automated procurement tracking with Apps Script and Looker Studio.</li>
+    <li>Used Python for cleaning, analysis and monitoring in place of long Google Sheets formulas, and Apps Script to highlight outliers and add notes to flagged records.</li>
+    <li>Built data collection tools in CommCare by writing the form in XML, which is faster than adding each question by hand.</li>
    </ul>
-   <p class="limits">The yield figure compares programme results across the reporting period. It is not a controlled estimate of what the practices caused.</p>
+   <div class="fixes reveal"><div class="fx head"><span>What the data showed</span><span>What I did</span></div><div class="fx"><span class="issue">Entries with out-of-range values, duplicate IDs, impossible dates and malformed contact numbers reached the backend.</span><span class="do">Wrote validation rules in Apps Script so these entries are blocked at the point of entry (see the example below).</span></div><div class="fx"><span class="issue">Field staff recorded the same information in different free-text forms.</span><span class="do">Moved capture to a fixed-structure AppSheet form with set choices.</span></div><div class="fx"><span class="issue">Outliers and inconsistent values were easy to miss in large sheets.</span><span class="do">Wrote Apps Script checks that highlight them and add a note explaining the flag.</span></div></div>
   </div>
  </article>
 
  <article class="case">
   <dl class="meta">
-   <dt>Client</dt><dd>Agilent Technologies, via TechnoServe</dd>
-   <dt>Programme</dt><dd>Digital and financial literacy, Bikaner, Rajasthan</dd>
+   <dt>Programme</dt><dd>Agilent digital and financial literacy, Bikaner, Rajasthan</dd>
    <dt>My role</dt><dd>Designed and led the endline study</dd>
    <dt>Scale</dt><dd>238 matched farmers, 36 villages, 4 blocks</dd>
   </dl>
   <div>
-   <h3>Baseline-endline study of a women-led literacy programme</h3>
-   <p>The programme trained 2,900 women and 1,870 men across 39 villages through 78 community trainers. I built the endline tool around the eight training modules and managed collection, cleaning and QA.</p>
+   <h3>An endline study that shows where training became practice</h3>
    <ul>
-    <li>Matched baseline and endline respondents into a panel of 238 farmers, so every comparison tracks the same people.</li>
-    <li>Reported results by gender. Women’s budgeting adoption rose from 19% to 72%, closing most of the gap with men (31% to 77%).</li>
-    <li>Flagged where learning has not become practice: loan uptake is 21% against 99% awareness, investment is 8%, and the share of women who operate their own account fell from 72% to 65%.</li>
-    <li>Adjusted for a recall-period change. The endline used 30 days instead of the baseline’s one year, so I did not read the fall in e-Mitra use as a real decline.</li>
+    <li>Built the endline tool around the programme’s eight training modules, and managed collection, cleaning and QA.</li>
+    <li>Matched baseline and endline respondents into one panel of 238 farmers, so every comparison tracks the same people.</li>
+    <li>Adjusted for a recall-period change (30 days instead of one year) before reading any decline as real.</li>
+    <li>Reported weak spots as well as gains, and stated that a before-and-after design cannot prove attribution.</li>
    </ul>
-   <p class="limits">This is a pre-post design without a comparison group. The report describes change and does not claim attribution.</p>
+   <div class="fixes reveal"><div class="fx head"><span>What the data showed</span><span>What I did</span></div><div class="fx"><span class="issue">Baseline and endline samples were not the same people, so raw comparisons mixed two groups.</span><span class="do">Built a matched panel of the farmers present in both rounds and ran every comparison on it.</span></div><div class="fx"><span class="issue">The endline used a 30-day recall period where the baseline used one year.</span><span class="do">Marked the affected indicators as not directly comparable and did not read their change as real.</span></div><div class="fx"><span class="issue">The number of respondents differed by question.</span><span class="do">Stated the base on every chart and table.</span></div></div>
   </div>
  </article>
 
  <article class="case">
   <dl class="meta">
-   <dt>Programme</dt><dd>Sustainable Guar Initiative, Bikaner and Lunkaransar, Rajasthan</dd>
+   <dt>Programme</dt><dd>Sustainable Guar Initiative, Rajasthan</dd>
    <dt>My role</dt><dd>Labour-practices survey and indices</dd>
    <dt>Scale</dt><dd>78 farmers, 30 workers, 13 villages</dd>
   </dl>
   <div>
-   <h3>Human rights due diligence gap assessment in a guar supply chain</h3>
-   <p>The question was where labour practice at the farm gate falls short, and where farmer and worker accounts disagree. We collected data on Kobo with structured replacement protocols and compared both sides.</p>
-   <div class="stats">
-    <div><b>₹500</b><span>median daily wage, against a ₹285 minimum</span></div>
-    <div><b>0%</b><span>written agreements, farmers and workers</span></div>
-    <div><b>33% vs 11%</b><span>toilets at the worksite, farmers vs workers</span></div>
-   </div>
+   <h3>A labour due diligence assessment that compares both sides</h3>
    <ul>
-    <li>Built two composite indices, a farmer labour-practices index (36.4%) and a worker decent-work index (70.6%), with every criterion documented.</li>
-    <li>Found that wages and upfront information are strong, while safety kit, written terms and independent grievance routes are weak.</li>
-    <li>Turned the gaps into four training priorities: safety and first aid, overtime rules, a written work-terms card and a grievance route.</li>
+    <li>Ran the survey on Kobo with replacement protocols for unavailable farmers.</li>
+    <li>Built a farmer labour-practices index and a worker decent-work index, with every criterion documented.</li>
+    <li>Compared farmer and worker answers on the same topics, and flagged where the two accounts disagree.</li>
+    <li>Wrote the limits into the report: a small purposive sample, self-reported answers, and a zero for child labour that is a screening result, not proof.</li>
    </ul>
-   <p class="limits">The sample is small and purposive, and the answers are self-reported. A zero for child labour is a screening result, not proof that none exists. I wrote that into the report.</p>
+   <div class="fixes reveal"><div class="fx head"><span>What the data showed</span><span>What I did</span></div><div class="fx"><span class="issue">One worker did not know their working hours, so the breaks question did not apply to them.</span><span class="do">Skipped that worker for the criterion. I did not score them as a zero.</span></div><div class="fx"><span class="issue">Farmer and worker answers on the same topic did not match, and the two samples differed in size.</span><span class="do">Reported both views side by side and described the comparison as directional.</span></div><div class="fx"><span class="issue">A grievance criterion required a written register, so verbal-only systems scored zero.</span><span class="do">Documented the rule in the annexure so readers know what a zero means.</span></div></div>
   </div>
  </article>
+</div></section>
+
+<section id="data"><div class="wrap">
+ <h2>Data checks in practice</h2>
+ <p class="intro">This is the kind of check I build into collection forms. The rows below are made-up examples that show the rules. They are not client data.</p>
+ <div class="chkwrap reveal" role="region" aria-label="Example of validation rules blocking bad rows" tabindex="0">
+  <table class="chk">
+   <thead><tr><th>Farmer ID</th><th>Plot area (acres)</th><th>Visit date</th><th>Mobile</th><th>Result</th></tr></thead>
+   <tbody>
+    <tr class="ok"><td>F-0412</td><td>2.5</td><td>12 Mar 2026</td><td>98xxxxxx01</td><td>Accepted</td></tr>
+    <tr class="ok"><td>F-0702</td><td>4.2</td><td>20 Mar 2026</td><td>97xxxxxx45</td><td>Accepted</td></tr>
+    <tr class="blocked"><td>F-0412</td><td>3.0</td><td>14 Mar 2026</td><td>98xxxxxx01</td><td>Blocked: duplicate farmer ID</td></tr>
+    <tr class="blocked"><td>F-0587</td><td>250</td><td>15 Mar 2026</td><td>99xxxxxx12</td><td>Blocked: plot area outside 0.1 to 50 acres</td></tr>
+    <tr class="blocked"><td>F-0603</td><td>1.8</td><td>30 Dec 2027</td><td>96xxxxxx77</td><td>Blocked: visit date in the future</td></tr>
+    <tr class="blocked"><td>F-0651</td><td>2.0</td><td>18 Mar 2026</td><td>98765</td><td>Blocked: mobile must be 10 digits</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="chknote">Four of these six rows are stopped when the person enters them. The field team fixes them at the source, and nobody has to correct them in the backend later. The thresholds here are examples, and I set the real ones with each programme team.</p>
+</div></section>
+
+<section id="how"><div class="wrap">
+ <h2>How I work</h2>
+ <p class="intro">I turn the analysis into dashboards, charts and presentations that programme teams and donors can read quickly.</p>
+ <div class="two">
+  <div>
+   <h3>How I save time</h3>
+   <ul>
+    <li>Most of the data sits in Google Sheets, where analysis means long formulas. My Python skills make analysis, cleaning and monitoring quicker.</li>
+    <li>I use Apps Script to highlight outliers and failed checks and to add notes to them, so reviewing a dataset takes less effort.</li>
+    <li>I write CommCare forms in XML, which takes less time than adding each question by hand.</li>
+   </ul>
+  </div>
+  <div>
+   <h3>How I use AI</h3>
+   <ul>
+    <li>I draft and debug validation rules and cleaning scripts (Apps Script, Python, SQL) with an AI assistant, then test them on real rows before they go live.</li>
+    <li>I turn rough meeting notes into first-draft minutes and action lists, then check and send them myself.</li>
+    <li>I draft report narrative from tables I have already verified.</li>
+   </ul>
+   <p class="rule">My rule: AI never produces a number that goes to a donor. Every figure traces back to a cleaned dataset.</p>
+  </div>
+  <div>
+   <h3>How I track my work</h3>
+   <ul>
+    <li>I plan each report on a Gantt chart, worked back from its deadline.</li>
+    <li>I run day-to-day tasks on a Kanban board.</li>
+    <li>I update both regularly and check them against the dates, so a slip shows early.</li>
+   </ul>
+   <p class="rule">The result is 100% on-time donor reporting across a multi-state, multi-stakeholder programme.</p>
+  </div>
+ </div>
 </div></section>
 
 <section id="toolkit"><div class="wrap">
  <h2>Toolkit</h2>
  <div class="grid2" style="margin-top:1.5rem">
   <div><h3>Impact and sustainability</h3><ul><li>MEL framework and KPI design</li><li>Baseline-endline and matched-panel analysis</li><li>MRV and ESG-aligned reporting</li><li>Carbon accounting, Cool Farm Platform</li><li>Human rights due diligence assessment</li><li>Donor reports (MPR, MAI)</li></ul></div>
-  <div><h3>Data and tools</h3><ul><li>Looker, Looker Studio, Power BI, Tableau, Metabase</li><li>Python, SQL, advanced Excel</li><li>Google Apps Script, AppSheet, Kobo</li><li>Satellite data and yield prediction</li><li>Data cleaning, validation and QA</li></ul></div>
-  <div><h3>Consulting</h3><ul><li>BRD, SRS and FRD writing</li><li>Stakeholder and field-team coordination</li><li>Wireframes and user stories</li><li>JIRA, Confluence, Figma</li></ul></div>
+  <div><h3>Data and tools</h3><ul><li>Looker, Looker Studio, Power BI, Tableau, Metabase</li><li>Python for cleaning, analysis and monitoring</li><li>SQL, advanced Excel and Google Sheets</li><li>Google Apps Script, AppSheet, Kobo</li><li>CommCare, with forms written in XML</li><li>Satellite data and yield prediction</li><li>Data cleaning, validation and QA</li></ul></div>
+  <div><h3>Consulting and communication</h3><ul><li>Data visualisation and presentation for programme teams and donors</li><li>BRD, SRS and FRD writing</li><li>Stakeholder and field-team coordination</li><li>Wireframes and user stories</li><li>JIRA, Confluence, Figma</li></ul></div>
  </div>
 </div></section>
 
@@ -194,7 +306,7 @@ footer h2{color:var(--ink);font-size:1.6rem;margin-bottom:.75rem}
  <h2>Experience</h2>
  <div style="margin-top:1.5rem">
   <div class="job"><div><strong>MEL Associate</strong><br>TechnoServe India, Mumbai<div class="when">Nov 2025 to present</div></div>
-   <ul><li>Lead MEL and MRV work across PepsiCo regenerative agriculture (UP and MP), the Agilent literacy programme and the Sustainable Guar Initiative.</li><li>Keep donor reporting on time through MPRs, technical documents and minutes across a multi-state, multi-stakeholder programme.</li></ul></div>
+   <ul><li>Own the data chain for PepsiCo regenerative agriculture, the Agilent literacy study and the Sustainable Guar Initiative.</li><li>Automated procurement tracking with Apps Script and Looker Studio, built an AppSheet survey tool, CommCare forms written in XML and Looker dashboards, and ran carbon accounting on the Cool Farm Platform.</li><li>Delivered every donor report on time through MPRs, MAI reports, technical documents and minutes.</li></ul></div>
   <div class="job"><div><strong>Associate Software Engineer</strong><br>Nascent InfoTechnologies, Ahmedabad<div class="when">Jan 2025 to Aug 2025</div></div>
    <ul><li>Built Power BI dashboards that improved reporting efficiency and decision-making by 32%.</li><li>Led requirements, BRD and SRS writing and wireframes for a tourism mapping platform.</li><li>Optimised SQL and automated recurring reports in Python, cutting manual effort by 40%.</li></ul></div>
   <div class="job"><div><strong>M.Sc. Agriculture Analytics</strong><br>Dhirubhai Ambani University<div class="when">2023 to 2025, CGPA 7.83</div></div>
@@ -220,5 +332,48 @@ footer h2{color:var(--ink);font-size:1.6rem;margin-bottom:.75rem}
  <a href="https://www.linkedin.com/in/anusha-parida-94ab84273/">LinkedIn</a> and <a href="https://github.com/Anusha26399">GitHub</a><br>
  Mumbai, Maharashtra</p>
 </div></footer>
+<script>
+(function(){
+ document.documentElement.classList.add('js');
+ var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ // ledger bars: read the width, expose as a variable, animate when visible
+ document.querySelectorAll('.row').forEach(function(r){
+  var f=r.querySelector('.bar');f.style.setProperty('--w',f.style.width);f.style.width='';
+ });
+ function count(el){
+  var nodes=[];var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){if(/\d/.test(w.currentNode.nodeValue)&&w.currentNode.parentNode===el)nodes.push(w.currentNode)}
+  nodes.forEach(function(n){
+   var orig=n.nodeValue,t0=null;
+   function step(t){
+    if(!t0)t0=t;var k=Math.min((t-t0)/1300,1),e=1-Math.pow(1-k,3);
+    n.nodeValue=orig.replace(/\d[\d,]*\.?\d*/g,function(m){
+     var d=(m.split('.')[1]||'').length,v=parseFloat(m.replace(/,/g,''));
+     return (v*e).toFixed(d);
+    });
+    if(k<1)requestAnimationFrame(step);else n.nodeValue=orig;
+   }
+   requestAnimationFrame(step);
+  });
+ }
+ document.querySelectorAll('.case,.job,.proj,.grid2>div,.two>div,.ba.reveal,.fixes,section>.wrap>h2,.intro,.stats').forEach(function(e){if(!reduce)e.classList.add('reveal')});
+ var io=new IntersectionObserver(function(es){
+  es.forEach(function(en){
+   if(!en.isIntersecting)return;
+   var el=en.target;el.classList.add('in');
+   if(!reduce&&el.matches('.stats'))el.querySelectorAll('b').forEach(count);
+   if(!reduce&&el.matches('.row'))count(el.querySelector('.val'));
+   io.unobserve(el);
+  });
+ },{threshold:.2});
+ document.querySelectorAll('.reveal,.row').forEach(function(e,i){
+  if(e.matches('.row'))e.style.transitionDelay=(i*0.08)+'s';
+  io.observe(e);
+ });
+ var bar=document.querySelector('.progress');
+ function prog(){var h=document.documentElement;bar.style.transform='scaleX('+(h.scrollTop/(h.scrollHeight-h.clientHeight||1))+')'}
+ addEventListener('scroll',prog,{passive:true});prog();
+})();
+</script>
 </body>
 </html>
