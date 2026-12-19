@@ -1,817 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anusha Parida | Business & Data Analyst</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      line-height: 1.6;
-      color: #333;
-      background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
-    }
-
-    .navbar {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      background: rgba(15, 32, 39, 0.95);
-      backdrop-filter: blur(10px);
-      padding: 1rem 0;
-      z-index: 1000;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-    }
-
-    .navbar .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      color: #fff;
-      font-size: 1.5rem;
-      font-weight: bold;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: #fff;
-      text-decoration: none;
-      transition: color 0.3s;
-    }
-
-    .nav-links a:hover {
-      color: #4dd0e1;
-    }
-
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6rem 2rem 4rem;
-      background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
-    }
-
-    .hero-content {
-      max-width: 1200px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-    }
-
-    .hero-text h1 {
-      font-size: 3.5rem;
-      color: #fff;
-      margin-bottom: 1rem;
-      line-height: 1.2;
-    }
-
-    .hero-text h2 {
-      font-size: 1.5rem;
-      color: #4dd0e1;
-      margin-bottom: 1.5rem;
-      font-weight: 400;
-    }
-
-    .hero-text p {
-      color: #b0bec5;
-      font-size: 1.1rem;
-      margin-bottom: 2rem;
-      line-height: 1.8;
-    }
-
-    .cta-buttons {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      padding: 0.8rem 2rem;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 500;
-      transition: all 0.3s;
-      display: inline-block;
-    }
-
-    .btn-primary {
-      background: #4dd0e1;
-      color: #0f2027;
-    }
-
-    .btn-primary:hover {
-      background: #26c6da;
-      transform: translateY(-2px);
-      box-shadow: 0 5px 20px rgba(77, 208, 225, 0.4);
-    }
-
-    .btn-secondary {
-      background: transparent;
-      color: #fff;
-      border: 2px solid #4dd0e1;
-    }
-
-    .btn-secondary:hover {
-      background: #4dd0e1;
-      color: #0f2027;
-      transform: translateY(-2px);
-    }
-
-    .hero-image {
-      position: relative;
-    }
-
-    .profile-card {
-      background: rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(10px);
-      border-radius: 20px;
-      padding: 2rem;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-    }
-
-    .profile-img {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      margin: 0 auto 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 4rem;
-      color: #fff;
-      overflow: hidden;
-      border: 4px solid #4dd0e1;
-      box-shadow: 0 5px 20px rgba(77, 208, 225, 0.3);
-    }
-
-    .profile-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .social-links {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      margin-top: 1.5rem;
-    }
-
-    .social-links a {
-      width: 40px;
-      height: 40px;
-      background: rgba(77, 208, 225, 0.2);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #4dd0e1;
-      text-decoration: none;
-      transition: all 0.3s;
-    }
-
-    .social-links a:hover {
-      background: #4dd0e1;
-      color: #0f2027;
-      transform: scale(1.1);
-    }
-
-    .section {
-      padding: 5rem 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .section-title {
-      font-size: 2.5rem;
-      color: #fff;
-      margin-bottom: 3rem;
-      text-align: center;
-      position: relative;
-    }
-
-    .section-title::after {
-      content: '';
-      position: absolute;
-      bottom: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100px;
-      height: 4px;
-      background: linear-gradient(90deg, #4dd0e1, #26c6da);
-      border-radius: 2px;
-    }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 2rem;
-      margin-top: 3rem;
-    }
-
-    .skill-card {
-      background: rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(10px);
-      padding: 2rem;
-      border-radius: 15px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      transition: all 0.3s;
-    }
-
-    .skill-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 10px 30px rgba(77, 208, 225, 0.3);
-      border-color: #4dd0e1;
-    }
-
-    .skill-card h3 {
-      color: #4dd0e1;
-      margin-bottom: 1rem;
-      font-size: 1.3rem;
-    }
-
-    .skill-card ul {
-      list-style: none;
-      color: #b0bec5;
-    }
-
-    .skill-card li {
-      padding: 0.5rem 0;
-      padding-left: 1.5rem;
-      position: relative;
-    }
-
-    .skill-card li::before {
-      content: '▹';
-      position: absolute;
-      left: 0;
-      color: #4dd0e1;
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-      gap: 2rem;
-      margin-top: 3rem;
-    }
-
-    .project-card {
-      background: rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(10px);
-      border-radius: 15px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      transition: all 0.3s;
-    }
-
-    .project-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 15px 40px rgba(77, 208, 225, 0.3);
-      border-color: #4dd0e1;
-    }
-
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: #4dd0e1;
-      text-decoration: none;
-      font-weight: 500;
-      margin-top: 1rem;
-      transition: all 0.3s;
-    }
-
-    .project-link:hover {
-      color: #26c6da;
-      gap: 0.8rem;
-    }
-
-    .project-image {
-      height: 200px;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    .project-content {
-      padding: 2rem;
-    }
-
-    .project-content h3 {
-      color: #fff;
-      margin-bottom: 1rem;
-      font-size: 1.3rem;
-    }
-
-    .project-content p {
-      color: #b0bec5;
-      margin-bottom: 1.5rem;
-      line-height: 1.6;
-    }
-
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .tag {
-      background: rgba(77, 208, 225, 0.2);
-      color: #4dd0e1;
-      padding: 0.3rem 0.8rem;
-      border-radius: 20px;
-      font-size: 0.85rem;
-    }
-
-    .experience-timeline {
-      position: relative;
-      padding-left: 3rem;
-      margin-top: 3rem;
-    }
-
-    .experience-timeline::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 2px;
-      background: linear-gradient(180deg, #4dd0e1, #26c6da);
-    }
-
-    .experience-item {
-      position: relative;
-      margin-bottom: 3rem;
-      padding-left: 2rem;
-    }
-
-    .experience-item::before {
-      content: '';
-      position: absolute;
-      left: -3.5rem;
-      top: 0;
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      background: #4dd0e1;
-      border: 3px solid #0f2027;
-    }
-
-    .experience-item h3 {
-      color: #fff;
-      margin-bottom: 0.5rem;
-    }
-
-    .experience-item .company {
-      color: #4dd0e1;
-      font-weight: 500;
-      margin-bottom: 0.5rem;
-    }
-
-    .experience-item .date {
-      color: #78909c;
-      font-size: 0.9rem;
-      margin-bottom: 1rem;
-    }
-
-    .experience-item p, .experience-item ul {
-      color: #b0bec5;
-      line-height: 1.6;
-    }
-
-    .experience-item ul {
-      list-style: none;
-      margin-top: 0.5rem;
-    }
-
-    .experience-item ul li {
-      padding: 0.35rem 0;
-      padding-left: 1.5rem;
-      position: relative;
-    }
-
-    .experience-item ul li::before {
-      content: '▹';
-      position: absolute;
-      left: 0;
-      color: #4dd0e1;
-    }
-
-    .edu-cert-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-      gap: 2rem;
-      margin-top: 3rem;
-    }
-
-    .info-card {
-      background: rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(10px);
-      padding: 2rem;
-      border-radius: 15px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .info-card h3 {
-      color: #4dd0e1;
-      margin-bottom: 0.5rem;
-      font-size: 1.2rem;
-    }
-
-    .info-card .sub {
-      color: #fff;
-      margin-bottom: 0.3rem;
-      font-weight: 500;
-    }
-
-    .info-card .date {
-      color: #78909c;
-      font-size: 0.9rem;
-      margin-bottom: 1rem;
-    }
-
-    .info-card p, .info-card ul {
-      color: #b0bec5;
-      line-height: 1.6;
-      list-style: none;
-    }
-
-    .info-card ul li {
-      padding: 0.35rem 0;
-      padding-left: 1.5rem;
-      position: relative;
-    }
-
-    .info-card ul li::before {
-      content: '▹';
-      position: absolute;
-      left: 0;
-      color: #4dd0e1;
-    }
-
-    .contact-section {
-      background: rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(10px);
-      border-radius: 20px;
-      padding: 3rem;
-      text-align: center;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .contact-section h2 {
-      color: #fff;
-      margin-bottom: 1rem;
-    }
-
-    .contact-section p {
-      color: #b0bec5;
-      margin-bottom: 2rem;
-      font-size: 1.1rem;
-    }
-
-    .contact-info {
-      display: flex;
-      justify-content: center;
-      gap: 3rem;
-      flex-wrap: wrap;
-      margin-top: 2rem;
-    }
-
-    .contact-item {
-      color: #b0bec5;
-    }
-
-    .contact-item a {
-      color: #4dd0e1;
-      text-decoration: none;
-    }
-
-    .contact-item a:hover {
-      text-decoration: underline;
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem;
-      color: #78909c;
-      background: rgba(0, 0, 0, 0.3);
-    }
-
-    @media (max-width: 768px) {
-      .hero-content {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-
-      .hero-text h1 {
-        font-size: 2.5rem;
-      }
-
-      .nav-links {
-        gap: 1rem;
-      }
-
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anusha Parida | MEL, ESG and Sustainability Analytics</title>
+<meta name="description" content="Anusha Parida builds MEL frameworks, MRV data systems and impact analysis for sustainability, ESG and CSR programmes in Indian agriculture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F3EE;--card:#FBFAF6;--ink:#17211C;--mute:#55605A;--line:#D6D4C8;--accent:#2F5D46;--tick:#B5832A;
+--serif:'Source Serif 4',Georgia,'Times New Roman',serif;--sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#121A16;--card:#18221D;--ink:#ECEBE3;--mute:#A3ADA6;--line:#2B3631;--accent:#8DBB9C;--tick:#D9A441}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--tick);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.5rem}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:1rem;padding-bottom:1rem}
+header.top strong{font-family:var(--serif);font-size:1.1rem}
+nav a{margin-left:1.4rem;color:var(--ink);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--accent);text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2}
+.hero{padding:4.5rem 0 3.5rem}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);max-width:20ch;margin-bottom:1.25rem}
+.hero p.lead{max-width:62ch;color:var(--mute);font-size:1.1rem;margin-bottom:1.5rem}
+.cta{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:3rem}
+.btn{display:inline-block;padding:.65rem 1.25rem;border:1.5px solid var(--accent);border-radius:4px;text-decoration:none;font-weight:500}
+.btn.fill{background:var(--accent);color:var(--bg)}
+.btn:hover{opacity:.85}
+.ledger{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1.5rem}
+.ledger h2{font-size:1.15rem;margin-bottom:.25rem}
+.ledger .cap{color:var(--mute);font-size:.9rem;margin-bottom:1rem}
+.row{display:grid;grid-template-columns:minmax(150px,1.2fr) 3fr minmax(110px,.9fr);gap:1rem;align-items:center;padding:.65rem 0;border-top:1px solid var(--line)}
+.row .name{font-weight:500}
+.track{position:relative;height:10px;background:var(--line);border-radius:2px}
+.fill{height:100%;background:var(--accent);border-radius:2px}
+.track .base{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--tick)}
+.row .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.row .val span{color:var(--mute);font-weight:400}
+.legend{display:flex;gap:1.25rem;flex-wrap:wrap;color:var(--mute);font-size:.85rem;margin-top:.9rem}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:.4rem;border-radius:2px;vertical-align:baseline}
+.caveat{margin-top:.9rem;padding-top:.9rem;border-top:1px solid var(--line);font-size:.92rem;color:var(--mute)}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:1.9rem;margin-bottom:.5rem}
+.intro{color:var(--mute);max-width:64ch;margin-bottom:2rem}
+.case{display:grid;grid-template-columns:230px 1fr;gap:2rem;padding:2rem 0;border-top:1px solid var(--line)}
+.case:first-of-type{border-top:0}
+.meta dt{font-weight:600;font-size:.9rem}
+.meta dd{color:var(--mute);margin-bottom:.8rem;font-size:.92rem}
+.case h3{font-size:1.4rem;margin-bottom:.75rem}
+.case p{margin-bottom:.9rem;max-width:68ch}
+.case ul{margin:0 0 1rem 1.2rem;max-width:68ch}
+.case li{margin-bottom:.4rem}
+.case h4{font-size:.95rem;margin:1rem 0 .4rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:1rem 0}
+.stats div{background:var(--card);padding:.8rem 1rem}
+.stats b{display:block;font-family:var(--serif);font-size:1.5rem;color:var(--accent)}
+.stats span{font-size:.85rem;color:var(--mute)}
+.limits{border-left:3px solid var(--tick);padding-left:1rem;color:var(--mute);font-size:.95rem;max-width:68ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+.grid2 h3{font-size:1.1rem;margin-bottom:.5rem}
+.grid2 ul{margin-left:1.2rem;color:var(--mute)}
+.grid2 li{margin-bottom:.35rem}
+.job{display:grid;grid-template-columns:230px 1fr;gap:2rem;padding:1.25rem 0;border-top:1px solid var(--line)}
+.job .when{color:var(--mute);font-size:.92rem}
+.job ul{margin-left:1.2rem}
+.job li{margin-bottom:.4rem}
+.proj{padding:1rem 0;border-top:1px solid var(--line);display:grid;grid-template-columns:230px 1fr;gap:2rem}
+.proj h3{font-size:1.05rem}
+.proj p{color:var(--mute);margin-bottom:.3rem}
+footer{padding:3rem 0;border-top:1px solid var(--line);color:var(--mute)}
+footer h2{color:var(--ink);font-size:1.6rem;margin-bottom:.75rem}
+@media (max-width:760px){
+ .case,.job,.proj{grid-template-columns:1fr;gap:.5rem}
+ .row{grid-template-columns:1fr auto}
+ .row .track{grid-column:1 / -1;order:3}
+ nav a{margin:0 1rem 0 0}
+}
+</style>
 </head>
 <body>
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="container">
-      <div class="logo">AP</div>
-      <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
+<header class="top"><div class="wrap">
+ <strong>Anusha Parida</strong>
+ <nav aria-label="Sections"><a href="#work">Selected work</a><a href="#toolkit">Toolkit</a><a href="#experience">Experience</a><a href="#more">Other projects</a><a href="#contact">Contact</a></nav>
+</div></header>
 
-  <!-- Hero Section -->
-  <section id="home" class="hero">
-    <div class="hero-content">
-      <div class="hero-text">
-        <h1>Anusha Parida</h1>
-        <h2>Business & Data Analyst</h2>
-        <p>Bridging data, operations, and stakeholder needs across corporate and development sectors. Experienced in requirements gathering (BRD/SRS/FRD), KPI dashboard design, MEL-driven impact measurement, and donor-grade reporting — turning complex datasets into decisions using Power BI, Python, SQL, and Looker.</p>
-        <div class="cta-buttons">
-          <a href="#contact" class="btn btn-primary">Get in Touch</a>
-          <a href="#projects" class="btn btn-secondary">View Projects</a>
-        </div>
-      </div>
-      <div class="hero-image">
-        <div class="profile-card">
-          <div class="profile-img">
-            <img src="profile.jpg" alt="Anusha Parida" onerror="this.parentElement.innerHTML='AP'">
-          </div>
-          <h3 style="color: #fff; text-align: center; margin-bottom: 0.5rem;">Anusha Parida</h3>
-          <p style="color: #b0bec5; text-align: center; margin-bottom: 1rem;">Business Analyst | Data Analyst</p>
-          <p style="color: #78909c; text-align: center; font-size: 0.9rem;">Mumbai, Maharashtra, India</p>
-          <div class="social-links">
-            <a href="mailto:work.anushaparida26@gmail.com" title="Email">✉</a>
-            <a href="https://github.com/Anusha26399" target="_blank" title="GitHub">⚡</a>
-            <a href="https://www.linkedin.com/in/anusha-parida-94ab84273/" target="_blank" title="LinkedIn">in</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<main>
+<div class="wrap hero">
+ <h1>I turn field data into evidence that donors and corporates can act on.</h1>
+ <p class="lead">MEL Associate at TechnoServe India, working on regenerative agriculture, digital and financial inclusion, and labour due diligence. I design the KPIs, build the data systems, run the analysis and write the report. Mumbai.</p>
+ <div class="cta"><a class="btn fill" href="#contact">Work with me</a><a class="btn" href="#work">See the evidence</a></div>
 
-  <!-- About Section -->
-  <section id="about" class="section">
-    <h2 class="section-title">About Me</h2>
-    <div style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); padding: 2rem; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.1);">
-      <p style="color: #b0bec5; font-size: 1.1rem; line-height: 1.8; text-align: center; max-width: 900px; margin: 0 auto;">
-        Results-driven Analyst with 1 year of experience bridging data, operations, and stakeholder needs across corporate and development sectors. Proven ability to gather and document requirements (BRD/SRS/FRD), design KPI dashboards, conduct MEL-driven impact measurement, and produce donor-grade reporting (MPR/MAI). Skilled in translating complex datasets into actionable insights using Power BI, Python, SQL, and Looker — with a strong track record of improving reporting efficiency and decision-making quality.
-      </p>
-    </div>
-  </section>
+ <div class="ledger" role="group" aria-label="Results from the Agilent baseline-endline study">
+  <h2>What changed for women farmers in Bikaner</h2>
+  <p class="cap">Agilent digital and financial literacy programme, baseline 2025 to endline 2026. Women in the matched panel, n = 120.</p>
+  <div class="row"><span class="name">Smartphone access</span><div class="track"><div class="fill" style="width:93.3%"></div><i class="base" style="left:63%"></i></div><span class="val">93.3% <span>from 63%</span></span></div>
+  <div class="row"><span class="name">Budgeting</span><div class="track"><div class="fill" style="width:72%"></div><i class="base" style="left:19%"></i></div><span class="val">72% <span>from 19%</span></span></div>
+  <div class="row"><span class="name">Financial planning</span><div class="track"><div class="fill" style="width:87%"></div><i class="base" style="left:32%"></i></div><span class="val">87% <span>from 32%</span></span></div>
+  <div class="row"><span class="name">Insurance</span><div class="track"><div class="fill" style="width:37%"></div><i class="base" style="left:10%"></i></div><span class="val">37% <span>from 10%</span></span></div>
+  <div class="row"><span class="name">Fraud and cyberbullying awareness</span><div class="track"><div class="fill" style="width:85.8%"></div><i class="base" style="left:63.3%"></i></div><span class="val">85.8% <span>from 63.3%</span></span></div>
+  <div class="legend"><span><i style="background:var(--accent)"></i>Endline</span><span><i style="background:var(--tick)"></i>Baseline</span></div>
+  <p class="caveat">I report the gaps too. Women’s phone ownership rose only from 31% to 42%, and most of the access gain comes from shared phones. Phone-based payment use is 15%.</p>
+ </div>
+</div>
 
-  <!-- Skills Section -->
-  <section id="skills" class="section">
-    <h2 class="section-title">Skills</h2>
-    <div class="skills-grid">
-      <div class="skill-card">
-        <h3>📋 Business Analysis</h3>
-        <ul>
-          <li>Requirements Gathering</li>
-          <li>BRD / SRS / FRD Documentation</li>
-          <li>Stakeholder Management</li>
-          <li>Process Improvement</li>
-          <li>KPI Tracking & Gap Analysis</li>
-          <li>UAT, Wireframing & User Stories</li>
-          <li>Cross-functional Coordination</li>
-        </ul>
-      </div>
-      <div class="skill-card">
-        <h3>📊 Data & Reporting</h3>
-        <ul>
-          <li>MEL Framework Design</li>
-          <li>Data Collection, Cleaning & Validation</li>
-          <li>Corporate Measurement (MAI/MPR)</li>
-          <li>MRV Reporting</li>
-          <li>Dashboard Design</li>
-          <li>Impact Analysis</li>
-          <li>Data-Driven Decision Making</li>
-        </ul>
-      </div>
-      <div class="skill-card">
-        <h3>🛠️ Tools</h3>
-        <ul>
-          <li>Power BI, Tableau, Looker, Metabase</li>
-          <li>SQL & Python</li>
-          <li>Advanced Excel, AppScript, AppSheet</li>
-          <li>JIRA, Confluence, Figma</li>
-          <li>Cool Farm Platform</li>
-          <li>AI Tools (ChatGPT, Claude, Gemini)</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+<section id="work"><div class="wrap">
+ <h2>Selected work</h2>
+ <p class="intro">Three programmes, each with the question, what I built, what the data showed and where the evidence stops.</p>
 
-  <!-- Projects Section -->
-  <section id="projects" class="section">
-    <h2 class="section-title">Featured Projects</h2>
-    <div class="projects-grid">
-      <div class="project-card">
-        <div class="project-image">🌍</div>
-        <div class="project-content">
-          <h3>Tourism Carbon Tracking Dashboard</h3>
-          <p>Captured stakeholder requirements and authored FRD/SRS/BRD and user stories; developed Power BI dashboards with KPIs for sustainable tourism and carbon reduction reporting.</p>
-          <div class="project-tags">
-            <span class="tag">Power BI</span>
-            <span class="tag">FRD/SRS/BRD</span>
-            <span class="tag">Sustainability</span>
-          </div>
-          <a href="https://github.com/Anusha26399/Carbon_tracking_tourist_dashboard" target="_blank" class="project-link">View on GitHub →</a>
-        </div>
-      </div>
+ <article class="case">
+  <dl class="meta">
+   <dt>Client</dt><dd>PepsiCo, via TechnoServe</dd>
+   <dt>Programme</dt><dd>Regenerative agriculture, Uttar Pradesh and Madhya Pradesh</dd>
+   <dt>My role</dt><dd>MEL, MRV and analytics, from farmer onboarding to donor reporting</dd>
+   <dt>Since</dt><dd>Nov 2025</dd>
+  </dl>
+  <div>
+   <h3>Measurement, reporting and verification for a regenerative agriculture programme</h3>
+   <p>The programme needed credible yield and emissions evidence that a corporate donor could put in its sustainability reporting. I worked on that chain end to end.</p>
+   <div class="stats">
+    <div><b>16%</b><span>rise in average yields</span></div>
+    <div><b>100%</b><span>on-time donor reports</span></div>
+   </div>
+   <ul>
+    <li>Registered farmers, defined the ESG-aligned KPIs and built the MRV data framework.</li>
+    <li>Designed a custom AppSheet survey tool for field data capture. Ran cleaning, validation and QA before every donor submission.</li>
+    <li>Ran farm-level carbon accounting on the Cool Farm Platform, and built yield prediction models that use satellite data.</li>
+    <li>Built Looker dashboards for live KPI tracking across sites.</li>
+    <li>Replaced Excel-based procurement tracking with a Google Apps Script system that blocks bad entries at source. It feeds a Looker Studio dashboard, so the team no longer cleans data in the backend.</li>
+   </ul>
+   <p class="limits">The yield figure compares programme results across the reporting period. It is not a controlled estimate of what the practices caused.</p>
+  </div>
+ </article>
 
-      <div class="project-card">
-        <div class="project-image">📊</div>
-        <div class="project-content">
-          <h3>Groq AI-Powered Analytics Dashboard</h3>
-          <p>Built a multi-tab Streamlit dashboard using Groq AI for natural language querying and real-time business insights across 290K+ MCA records; implemented Python ETL pipelines.</p>
-          <div class="project-tags">
-            <span class="tag">Streamlit</span>
-            <span class="tag">Groq API</span>
-            <span class="tag">Python ETL</span>
-          </div>
-          <a href="https://github.com/Anusha26399/Groq_AI_Powered_MCA_Insights_Dashboard" target="_blank" class="project-link">View on GitHub →</a>
-        </div>
-      </div>
+ <article class="case">
+  <dl class="meta">
+   <dt>Client</dt><dd>Agilent Technologies, via TechnoServe</dd>
+   <dt>Programme</dt><dd>Digital and financial literacy, Bikaner, Rajasthan</dd>
+   <dt>My role</dt><dd>Designed and led the endline study</dd>
+   <dt>Scale</dt><dd>238 matched farmers, 36 villages, 4 blocks</dd>
+  </dl>
+  <div>
+   <h3>Baseline-endline study of a women-led literacy programme</h3>
+   <p>The programme trained 2,900 women and 1,870 men across 39 villages through 78 community trainers. I built the endline tool around the eight training modules and managed collection, cleaning and QA.</p>
+   <ul>
+    <li>Matched baseline and endline respondents into a panel of 238 farmers, so every comparison tracks the same people.</li>
+    <li>Reported results by gender. Women’s budgeting adoption rose from 19% to 72%, closing most of the gap with men (31% to 77%).</li>
+    <li>Flagged where learning has not become practice: loan uptake is 21% against 99% awareness, investment is 8%, and the share of women who operate their own account fell from 72% to 65%.</li>
+    <li>Adjusted for a recall-period change. The endline used 30 days instead of the baseline’s one year, so I did not read the fall in e-Mitra use as a real decline.</li>
+   </ul>
+   <p class="limits">This is a pre-post design without a comparison group. The report describes change and does not claim attribution.</p>
+  </div>
+ </article>
 
-      <div class="project-card">
-        <div class="project-image">🛒</div>
-        <div class="project-content">
-          <h3>E-Commerce Website (Case Study)</h3>
-          <p>Documented functional requirements, created wireframes, and recommended an AI-powered, scalable tech stack aligned to business metrics and reporting dashboards.</p>
-          <div class="project-tags">
-            <span class="tag">Business Analysis</span>
-            <span class="tag">Wireframing</span>
-            <span class="tag">Requirements</span>
-          </div>
-          <a href="https://github.com/Anusha26399/Ballpark-document-of-Ecommerce-Site" target="_blank" class="project-link">View on GitHub →</a>
-        </div>
-      </div>
+ <article class="case">
+  <dl class="meta">
+   <dt>Programme</dt><dd>Sustainable Guar Initiative, Bikaner and Lunkaransar, Rajasthan</dd>
+   <dt>My role</dt><dd>Labour-practices survey and indices</dd>
+   <dt>Scale</dt><dd>78 farmers, 30 workers, 13 villages</dd>
+  </dl>
+  <div>
+   <h3>Human rights due diligence gap assessment in a guar supply chain</h3>
+   <p>The question was where labour practice at the farm gate falls short, and where farmer and worker accounts disagree. We collected data on Kobo with structured replacement protocols and compared both sides.</p>
+   <div class="stats">
+    <div><b>₹500</b><span>median daily wage, against a ₹285 minimum</span></div>
+    <div><b>0%</b><span>written agreements, farmers and workers</span></div>
+    <div><b>33% vs 11%</b><span>toilets at the worksite, farmers vs workers</span></div>
+   </div>
+   <ul>
+    <li>Built two composite indices, a farmer labour-practices index (36.4%) and a worker decent-work index (70.6%), with every criterion documented.</li>
+    <li>Found that wages and upfront information are strong, while safety kit, written terms and independent grievance routes are weak.</li>
+    <li>Turned the gaps into four training priorities: safety and first aid, overtime rules, a written work-terms card and a grievance route.</li>
+   </ul>
+   <p class="limits">The sample is small and purposive, and the answers are self-reported. A zero for child labour is a screening result, not proof that none exists. I wrote that into the report.</p>
+  </div>
+ </article>
+</div></section>
 
-      <div class="project-card">
-        <div class="project-image">🗣️</div>
-        <div class="project-content">
-          <h3>Travel Voice Assistant</h3>
-          <p>Designed an AI-powered travel assistant with multi-turn conversation handling, integrating 5+ APIs for personalized recommendations.</p>
-          <div class="project-tags">
-            <span class="tag">Retell AI</span>
-            <span class="tag">API Integration</span>
-            <span class="tag">Prompt Engineering</span>
-          </div>
-          <a href="https://github.com/Anusha26399" target="_blank" class="project-link">View on GitHub →</a>
-        </div>
-      </div>
+<section id="toolkit"><div class="wrap">
+ <h2>Toolkit</h2>
+ <div class="grid2" style="margin-top:1.5rem">
+  <div><h3>Impact and sustainability</h3><ul><li>MEL framework and KPI design</li><li>Baseline-endline and matched-panel analysis</li><li>MRV and ESG-aligned reporting</li><li>Carbon accounting, Cool Farm Platform</li><li>Human rights due diligence assessment</li><li>Donor reports (MPR, MAI)</li></ul></div>
+  <div><h3>Data and tools</h3><ul><li>Looker, Looker Studio, Power BI, Tableau, Metabase</li><li>Python, SQL, advanced Excel</li><li>Google Apps Script, AppSheet, Kobo</li><li>Satellite data and yield prediction</li><li>Data cleaning, validation and QA</li></ul></div>
+  <div><h3>Consulting</h3><ul><li>BRD, SRS and FRD writing</li><li>Stakeholder and field-team coordination</li><li>Wireframes and user stories</li><li>JIRA, Confluence, Figma</li></ul></div>
+ </div>
+</div></section>
 
-      <div class="project-card">
-        <div class="project-image">🏨</div>
-        <div class="project-content">
-          <h3>Hotel Insights Dashboard</h3>
-          <p>Market analysis on hotel pricing using web-scraped data; built interactive Tableau dashboards for strategic business decisions.</p>
-          <div class="project-tags">
-            <span class="tag">Tableau</span>
-            <span class="tag">Web Scraping</span>
-            <span class="tag">Market Analysis</span>
-          </div>
-          <a href="https://github.com/Anusha26399/Hotel-Price-and-Customer-Insight-Dashboard" target="_blank" class="project-link">View on GitHub →</a>
-        </div>
-      </div>
+<section id="experience"><div class="wrap">
+ <h2>Experience</h2>
+ <div style="margin-top:1.5rem">
+  <div class="job"><div><strong>MEL Associate</strong><br>TechnoServe India, Mumbai<div class="when">Nov 2025 to present</div></div>
+   <ul><li>Lead MEL and MRV work across PepsiCo regenerative agriculture (UP and MP), the Agilent literacy programme and the Sustainable Guar Initiative.</li><li>Keep donor reporting on time through MPRs, technical documents and minutes across a multi-state, multi-stakeholder programme.</li></ul></div>
+  <div class="job"><div><strong>Associate Software Engineer</strong><br>Nascent InfoTechnologies, Ahmedabad<div class="when">Jan 2025 to Aug 2025</div></div>
+   <ul><li>Built Power BI dashboards that improved reporting efficiency and decision-making by 32%.</li><li>Led requirements, BRD and SRS writing and wireframes for a tourism mapping platform.</li><li>Optimised SQL and automated recurring reports in Python, cutting manual effort by 40%.</li></ul></div>
+  <div class="job"><div><strong>M.Sc. Agriculture Analytics</strong><br>Dhirubhai Ambani University<div class="when">2023 to 2025, CGPA 7.83</div></div>
+   <ul><li>IIBA Business Analysis certificate (Udemy, 2025), SQL Advanced (HackerRank, 2025), Power BI, Tableau and Excel (Pioneer Tech, 2023).</li><li>Core team member, Bureau of Indian Standards Club, 2023 to 2025.</li></ul></div>
+ </div>
+</div></section>
 
-      <div class="project-card">
-        <div class="project-image">🌱</div>
-        <div class="project-content">
-          <h3>Vegan Consumer Insights</h3>
-          <p>Analyzed consumer trends and regional preferences; developed Metabase dashboards for visualizing adoption patterns and growth.</p>
-          <div class="project-tags">
-            <span class="tag">Metabase</span>
-            <span class="tag">Consumer Insights</span>
-            <span class="tag">Trend Analysis</span>
-          </div>
-          <a href="https://github.com/Anusha26399/Ecofriendly-eating--The-Vegan-Way" target="_blank" class="project-link">View on GitHub →</a>
-        </div>
-      </div>
-    </div>
-  </section>
+<section id="more"><div class="wrap">
+ <h2>Other projects</h2>
+ <div style="margin-top:1.5rem">
+  <div class="proj"><h3>Tourism Carbon Tracking Dashboard</h3><div><p>Requirements, FRD/SRS/BRD and Power BI dashboards that track carbon reduction in sustainable tourism.</p><a href="https://github.com/Anusha26399/Carbon_tracking_tourist_dashboard">View on GitHub</a></div></div>
+  <div class="proj"><h3>Vegan Consumer Insights</h3><div><p>Regional consumer trends and adoption patterns, shown in Metabase dashboards.</p><a href="https://github.com/Anusha26399/Ecofriendly-eating--The-Vegan-Way">View on GitHub</a></div></div>
+  <div class="proj"><h3>Groq-powered MCA Insights Dashboard</h3><div><p>Streamlit app with natural-language querying over 290K+ company records, built on Python ETL pipelines.</p><a href="https://github.com/Anusha26399/Groq_AI_Powered_MCA_Insights_Dashboard">View on GitHub</a></div></div>
+  <div class="proj"><h3>Hotel Price and Customer Insights</h3><div><p>Web-scraped pricing data and Tableau dashboards for market analysis.</p><a href="https://github.com/Anusha26399/Hotel-Price-and-Customer-Insight-Dashboard">View on GitHub</a></div></div>
+ </div>
+</div></section>
+</main>
 
-  <!-- Experience Section -->
-  <section id="experience" class="section">
-    <h2 class="section-title">Professional Experience</h2>
-    <div class="experience-timeline">
-      <div class="experience-item">
-        <h3>Associate</h3>
-        <div class="company">TechnoServe India, Mumbai</div>
-        <div class="date">Nov 2025 – Present</div>
-        <ul>
-          <li>PepsiCo – Regenerative Agriculture (UP & MP): Managed end-to-end program operations, coordinating field teams and aligning cross-functional stakeholders, ensuring 100% on-time compliance for donor reporting via MPRs, MAI reports, and technical program documents including MOM documentation.</li>
-          <li>Led MEL (Monitoring, Evaluation & Learning) activities: designed MEL frameworks and drove end-to-end data collection, cleaning, validation, and QA for impact measurement and corporate donor submissions.</li>
-          <li>Gathered requirements and designed a custom AppSheet survey tool for structured field-level data capture; built Looker dashboards for real-time KPI and performance tracking across multi-location agricultural sites.</li>
-          <li>Conducted carbon emission analysis via the Cool Farm Platform supporting ESG, MRV, and regenerative agriculture reporting for donor and corporate stakeholders.</li>
-          <li>SGL – Sustainable Guar Project (Rajasthan): Managed operations for a women's digital literacy initiative; designed and deployed an endline survey with structured data analysis and impact reporting.</li>
-        </ul>
-      </div>
-
-      <div class="experience-item">
-        <h3>Associate Software Engineer</h3>
-        <div class="company">Nascent InfoTechnologies, Ahmedabad</div>
-        <div class="date">Jan 2025 – Aug 2025</div>
-        <ul>
-          <li>Designed and developed interactive Power BI dashboards with KPIs, improving reporting efficiency and data-driven decision-making by 32%.</li>
-          <li>Led an end-to-end tourism mapping platform: conducted requirements gathering, authored BRD/SRS documentation, created wireframes, and managed cross-functional delivery integrating AI-enabled decision tools.</li>
-          <li>Performed SQL query optimization and data modelling for GIS and business datasets; automated recurring reports using Python, reducing manual effort by 40%.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Education & Certifications Section -->
-  <section id="education" class="section">
-    <h2 class="section-title">Education & Certifications</h2>
-    <div class="edu-cert-grid">
-      <div class="info-card">
-        <h3>🎓 Education</h3>
-        <p class="sub">M.Sc. in Agriculture Analytics</p>
-        <p class="sub" style="color:#b0bec5; font-weight:400;">Dhirubhai Ambani University, Gandhinagar</p>
-        <div class="date">Aug 2023 – May 2025 · CGPA: 7.83/10</div>
-        <p>Relevant Coursework: Data Analytics, Business Intelligence, Statistical Modelling, SQL & Databases, Python, Data Visualisation, Predictive Analytics, KPI Analysis.</p>
-      </div>
-      <div class="info-card">
-        <h3>🏆 Certifications & Achievements</h3>
-        <ul>
-          <li>IIBA Business Analysis Certificate – Udemy (2025)</li>
-          <li>SQL Advanced – HackerRank (2025)</li>
-          <li>Advanced Excel, Power BI, Tableau – Pioneer Tech (2023)</li>
-          <li>Core Team Member – Bureau of Indian Standards Club (2023–2025); organised analytics workshops and competitions building business analysis, reporting, and stakeholder management skills.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact" class="section">
-    <div class="contact-section">
-      <h2>Let's Connect</h2>
-      <p>I'm always interested in hearing about new opportunities and collaborations</p>
-      <div class="contact-info">
-        <div class="contact-item">
-          <strong>Email:</strong><br>
-          <a href="mailto:work.anushaparida26@gmail.com">work.anushaparida26@gmail.com</a>
-        </div>
-        <div class="contact-item">
-          <strong>Phone:</strong><br>
-          807-982-3868
-        </div>
-        <div class="contact-item">
-          <strong>Location:</strong><br>
-          Mumbai, Maharashtra, India
-        </div>
-      </div>
-      <div class="cta-buttons" style="margin-top: 2rem; justify-content: center;">
-        <a href="https://github.com/Anusha26399" class="btn btn-primary" target="_blank">GitHub</a>
-        <a href="https://www.linkedin.com/in/anusha-parida-94ab84273/" class="btn btn-secondary" target="_blank">LinkedIn</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <p>&copy; 2026 Anusha Parida. All rights reserved.</p>
-  </footer>
+<footer id="contact"><div class="wrap">
+ <h2>Let’s talk about your programme’s evidence</h2>
+ <p>I’m open to MEL, ESG, sustainability analytics and CSR consulting roles.</p>
+ <p style="margin-top:1rem"><a href="mailto:work.anushaparida26@gmail.com">work.anushaparida26@gmail.com</a><br>
+ <a href="https://www.linkedin.com/in/anusha-parida-94ab84273/">LinkedIn</a> and <a href="https://github.com/Anusha26399">GitHub</a><br>
+ Mumbai, Maharashtra</p>
+</div></footer>
 </body>
 </html>
